@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg18-trixie
+    container_name: applied-memory-agents
+    environment:
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      POSTGRES_DB: hyperdb
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - applied-memory-data:/var/lib/postgresql
+
+volumes:
+  applied-memory-data:
+    # Use this exact name instead of letting Compose prefix it with the project name,
+    # so the volume matches the one `docker run -v applied-memory-data:...` would use.
+    name: applied-memory-data
